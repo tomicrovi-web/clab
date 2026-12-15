@@ -1,0 +1,107 @@
+# CLAB — sitio web
+
+Sitio de **CLAB**, agencia boutique de marketing para emprendimientos y pymes (Argentina), formada por tres socios.
+Lema: *"Pensamos tu marca. Impulsamos tu negocio."* — firma del footer: *Estrategia × Creatividad*.
+
+Esta carpeta **es** el sitio: lo que está acá se publica tal cual con **GitHub Pages** (rama `main`, carpeta raíz).
+Origen: se armó en el artefacto de Claude "CLAB vista previa" y se bajó a esta carpeta el 15/12/2026. A partir de ahora, la fuente de verdad es esta carpeta (no el artefacto).
+
+## Stack
+- Sitio estático puro: HTML + CSS + JS vanilla. **Sin build, sin frameworks, sin dependencias, sin CDN.**
+- Las tipografías están embebidas dentro de `assets/styles.css` (por eso pesa ~270 KB). No hace falta Google Fonts.
+- Todas las rutas son **relativas** (`assets/...`, `../assets/...`, `servicios/index.html`). Mantenerlo así: el sitio vive en una subcarpeta (`/clab/`) hasta tener dominio propio. Nunca usar rutas que empiecen con `/`.
+- `.nojekyll` en la raíz evita que GitHub procese el sitio con Jekyll. No borrarlo.
+- Archivos en UTF-8 sin BOM.
+
+## Estructura
+```
+index.html              Inicio
+servicios/index.html    Servicios
+nosotros/index.html     Nosotros
+contacto/index.html     Contacto (único formulario del sitio)
+diagnostico/index.html  Diagnóstico gratuito (sin formulario; sus CTA van a ../contacto/index.html?motivo=diagnostico)
+assets/styles.css       Estilos de todo el sitio + fuentes embebidas
+assets/site.js          Todo el JS (ver abajo)
+assets/favicon.svg
+assets/img/*.jpg        Fotos
+assets/img/comp/*.webp  Composiciones de arte (collages con bloques violeta/verde y rayas)
+.claude/serve.ps1       Servidor local para probar (PowerShell, sin Python ni Node)
+.claude/launch.json     Config para abrir el preview desde Claude Code
+```
+El **header y el footer están repetidos en cada página**: cualquier cambio de menú, links o datos de contacto hay que hacerlo en las 5.
+
+## Contenido por página
+- **Inicio**: hero "Pensamos tu marca / Impulsamos tu negocio." con animación del logo → bloque Diagnóstico gratuito → "Todo se piensa junto." (los 5 servicios) → "Tres socios, un equipo presente en cada desafío." → "Hablemos."
+- **Servicios**: "Lo que hacemos, pensado para tu negocio." Lista + panel por servicio, cada uno con "Qué incluye": Social Media, Paid Media (con "Plataformas en las que trabajamos"), Diseño Web, Posicionamiento en buscadores, Análisis y reportes. Cierra con "¿No sabés por dónde empezar?".
+- **Nosotros**: "Detrás de cada proyecto, estamos nosotros." → "Cómo trabajamos." → proceso en 4 pasos: Escuchamos, Planificamos, Ejecutamos, Medimos → CTA "Contanos en qué está tu negocio."
+- **Diagnóstico**: "Mirá tu negocio con otros ojos." Reunión inicial gratuita → "Qué conversamos." → "Con qué te vas." → "Cómo solicitarla." en 4 pasos: Completá el formulario, Coordinamos la reunión, Nos reunimos, Trabajamos en tu propuesta.
+- **Contacto**: "Hablemos." Formulario con campos `nombre`, `email`, `marca`, `motivo`, `descripcion` + anti-spam `_gotcha`. El `motivo` se precompleta desde la URL (`?motivo=diagnostico`).
+
+## JavaScript (`assets/site.js`)
+- Menú de celular (botón "Menú"/"Cerrar").
+- Inicio: las letras del logo pasan de versión apilada a horizontal al hacer scroll (la C gira alrededor de la L); las imágenes del hero pierden foco al deslizar.
+- Servicios: lista de pestañas + panel.
+- Contacto: envío del formulario por `fetch` POST a la URL de `data-endpoint`, con `Accept: application/json` (compatible con Formspree). Si `data-endpoint` está vacío, muestra un aviso y no envía nada.
+- Respeta `prefers-reduced-motion`.
+
+## Identidad visual
+Variables en `:root` de `assets/styles.css` — usar siempre las variables, no colores sueltos:
+| Variable | Color | Uso |
+|---|---|---|
+| `--violet` | `#732871` | Color principal de marca, acentos, punto del logo |
+| `--sage` | `#A4B792` | Verde salvia, color secundario |
+| `--mauve` / `--mauve-light` | `#BAA4B9` / `#EADFE9` | Variaciones del violeta |
+| `--sage-light` | `#CDD6C3` | Variación del verde |
+| `--gray` / `--mist` / `--paper` | `#D9D9D9` / `#EEECEE` / `#F9F9F9` | Fondos |
+| `--muted` / `--line` | `#55505A` / `#CFCBD0` | Texto secundario y bordes |
+| `--black` | `#000000` | Texto |
+
+- Tipografías: **Bricolage Grotesque** para títulos (`var(--display)`), **Raleway** para texto.
+- Los títulos terminan con un punto en violeta ("Hablemos.", "Cómo trabajamos.").
+- Estética: editorial, mucho aire, fotos sobrias (texturas, arquitectura, luz y sombra, blanco y negro) y collages con bloques translúcidos violeta/verde y rayas.
+- Breakpoints usados: 600, 640, 760, 1000/1001 y 1100 px.
+- Espaciados: `--gutter` y `--section` (con `clamp`).
+
+## Tono de voz
+- Español rioplatense con voseo: "agendá", "escribinos", "contanos", "mirá".
+- Cercano, claro y directo; frases cortas. Enfoque en pymes y emprendimientos, en resultados concretos.
+- Para cualquier pieza visual o de contenido de CLAB fuera de la web, está el skill `clab-diseno`.
+
+## Convenciones al editar
+- Página nueva: copiar la estructura de una existente, ajustar rutas relativas (`../`), `<title>`, `meta description` y `og:*`, y sumarla al menú y al footer de **todas** las páginas.
+- Imágenes nuevas: preferir `.webp`, livianas (idealmente < 200 KB), con `alt` descriptivo en español.
+- No agregar librerías ni pasos de compilación sin que Tomás lo pida.
+- Después de cambiar algo, probar en local antes de publicar.
+
+## Probar en local
+```
+powershell -ExecutionPolicy Bypass -File .claude/serve.ps1
+```
+y abrir http://localhost:8000/. Revisar las 5 páginas, el menú en celular, la animación del logo y los links.
+(También sirve `python -m http.server 8000` o `npx serve .` si se instalan.)
+
+## Publicar
+Repo en GitHub (público, nombre previsto `clab`) → GitHub Pages desde `main` / raíz.
+URL prevista: `https://<usuario>.github.io/clab/`.
+```
+git add .
+git commit -m "Describir el cambio"
+git push
+```
+Pages se actualiza solo en 1–2 minutos.
+
+## Estado y pendientes
+- [x] Archivos bajados del artefacto (46) y verificados.
+- [x] `index.html` limpio (sin el envoltorio del visor de Claude) y con título final.
+- [x] `.nojekyll`, `.gitignore`, `README.md`.
+- [ ] Crear el repo en GitHub y activar Pages (falta instalar GitHub CLI y que Tomás haga `gh auth login`).
+- [ ] **Formulario de contacto**: crear un form en Formspree con el mail de CLAB, pegar la URL (`https://formspree.io/f/xxxx`) en `data-endpoint` de `contacto/index.html` y borrar el comentario `<!-- INTEGRACIÓN PENDIENTE ... -->`. Mandar una consulta de prueba.
+- [ ] **og:image**: falta en las 5 páginas. Crear `assets/og.jpg` (1200×630) y agregar `<meta property="og:image" content="URL-ABSOLUTA">` cuando esté la URL final.
+- [ ] `robots.txt` y `sitemap.xml` con la URL final.
+- [ ] (Opcional) Comprimir las `.jpg` más pesadas: arena (~290 KB), edificio-vidrio (~270 KB), equipo (~220 KB).
+- [ ] Dominio propio (ej. `clab.com.ar`): Settings → Pages → Custom domain; DNS con registros A a 185.199.108.153 / .109.153 / .110.153 / .111.153 y CNAME `www` → `<usuario>.github.io`; activar "Enforce HTTPS"; actualizar URLs absolutas (og:image, sitemap).
+
+## Datos de contacto en el sitio
+- Instagram: @clab.agency
+- Email: clab.agency1@gmail.com
+- WhatsApp: 11 6450-0484 (`https://wa.me/5491164500484`)
