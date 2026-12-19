@@ -9,7 +9,7 @@ Origen: se armó en el artefacto de Claude "CLAB vista previa" y se bajó a esta
 ## Stack
 - Sitio estático puro: HTML + CSS + JS vanilla. **Sin build, sin frameworks, sin dependencias, sin CDN.**
 - Las tipografías están embebidas dentro de `assets/styles.css` (por eso pesa ~270 KB). No hace falta Google Fonts.
-- Todas las rutas son **relativas** (`assets/...`, `../assets/...`, `servicios/index.html`). Mantenerlo así: el sitio vive en una subcarpeta (`/clab/`) hasta tener dominio propio. Nunca usar rutas que empiecen con `/`.
+- Todas las rutas son **relativas** (`assets/...`, `../assets/...`, `servicios/index.html`). Mantenerlo así: hoy el sitio va en la raíz de `clabagency.com.ar`, pero se mantienen relativas para que también funcione en local y en `tomicrovi-web.github.io/clab/`. Nunca usar rutas que empiecen con `/`.
 - `.nojekyll` en la raíz evita que GitHub procese el sitio con Jekyll. No borrarlo.
 - Archivos en UTF-8 sin BOM.
 
@@ -82,7 +82,8 @@ y abrir http://localhost:8000/. Revisar las 5 páginas, el menú en celular, la 
 
 ## Publicar
 - Repo: https://github.com/tomicrovi-web/clab (público, cuenta `tomicrovi-web`)
-- GitHub Pages desde `main` / raíz → **https://tomicrovi-web.github.io/clab/**
+- GitHub Pages desde `main` / raíz → **https://clabagency.com.ar/** (dominio propio, archivo `CNAME` en la raíz: no borrarlo). La vieja `https://tomicrovi-web.github.io/clab/` redirige sola.
+- Dominio: `clabagency.com.ar`, registrado en NIC Argentina a nombre de Tomás (vence 17/12/2027, renovar en nic.ar con Clave Fiscal). NIC solo delega: el DNS está en **Cloudflare** (plan Free, nameservers `damien.ns.cloudflare.com` y `sreeni.ns.cloudflare.com`) con 4 registros A `@` → 185.199.108.153 / .109.153 / .110.153 / .111.153 y CNAME `www` → `tomicrovi-web.github.io`, todos en "DNS only" (nube gris).
 - `gh` y `git` están instalados en `C:\Program Files\GitHub CLI\gh.exe` y `C:\Program Files\Git\cmd\git.exe` (si una terminal vieja no los encuentra, abrir una nueva).
 ```
 git add .
@@ -97,10 +98,10 @@ Pages se actualiza solo en 1–2 minutos.
 - [x] `.nojekyll`, `.gitignore`, `README.md`.
 - [x] Repo en GitHub y Pages activo (publicado el 15/12/2026).
 - [ ] **Formulario de contacto**: crear un form en Formspree con el mail de CLAB, pegar la URL (`https://formspree.io/f/xxxx`) en `data-endpoint` de `contacto/index.html` y borrar el comentario `<!-- INTEGRACIÓN PENDIENTE ... -->`. Mandar una consulta de prueba.
-- [x] **og:image**: `assets/og.jpg` (1200×630: logo, lema, bajada y collage `comp/2.webp` sobre `fondo-clab.jpg`) + `og:image`, `og:image:width/height/alt` y `twitter:card` en las 5 páginas. La URL es absoluta (`https://tomicrovi-web.github.io/clab/assets/og.jpg`): **cambiarla en las 5 páginas si se pasa a dominio propio**.
-- [ ] `robots.txt` y `sitemap.xml` con la URL final.
+- [x] **og:image**: `assets/og.jpg` (1200×630: logo, lema, bajada y collage `comp/2.webp` sobre `fondo-clab.jpg`) + `og:image`, `og:image:width/height/alt` y `twitter:card` en las 5 páginas. La URL es absoluta (`https://clabagency.com.ar/assets/og.jpg`): si cambia el dominio, actualizarla en las 5 páginas.
+- [x] `robots.txt` y `sitemap.xml` con `https://clabagency.com.ar/` (si se agrega una página, sumarla al sitemap).
 - [ ] (Opcional) Comprimir las `.jpg` más pesadas: arena (~290 KB), edificio-vidrio (~270 KB), equipo (~220 KB).
-- [ ] Dominio propio (ej. `clab.com.ar`): Settings → Pages → Custom domain; DNS con registros A a 185.199.108.153 / .109.153 / .110.153 / .111.153 y CNAME `www` → `<usuario>.github.io`; activar "Enforce HTTPS"; actualizar URLs absolutas (og:image, sitemap).
+- [ ] Dominio propio `clabagency.com.ar`: DNS en Cloudflare listo; falta que la delegación de NIC quede activa, configurar el dominio en Pages y activar "Enforce HTTPS".
 
 ## Datos de contacto en el sitio
 - Instagram: @clab.agency
