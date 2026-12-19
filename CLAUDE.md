@@ -97,11 +97,11 @@ Pages se actualiza solo en 1–2 minutos.
 - [x] `index.html` limpio (sin el envoltorio del visor de Claude) y con título final.
 - [x] `.nojekyll`, `.gitignore`, `README.md`.
 - [x] Repo en GitHub y Pages activo (publicado el 15/12/2026).
-- [ ] **Formulario de contacto**: crear un form en Formspree con el mail de CLAB, pegar la URL (`https://formspree.io/f/xxxx`) en `data-endpoint` de `contacto/index.html` y borrar el comentario `<!-- INTEGRACIÓN PENDIENTE ... -->`. Mandar una consulta de prueba.
+- [x] **Formulario de contacto**: conectado a Formspree (`https://formspree.io/f/mrpkarlv`, form "Contacto web CLAB", cuenta de Formspree de Tomás, plan Free: 50 envíos/mes). Las consultas llegan a clab.agency1@gmail.com con asunto "Nueva consulta desde la web de CLAB" (campo oculto `_subject`). Para cambiar destinatario o ver envíos: formspree.io → Forms → Contacto web CLAB.
 - [x] **og:image**: `assets/og.jpg` (1200×630: logo, lema, bajada y collage `comp/2.webp` sobre `fondo-clab.jpg`) + `og:image`, `og:image:width/height/alt` y `twitter:card` en las 5 páginas. La URL es absoluta (`https://clabagency.com.ar/assets/og.jpg`): si cambia el dominio, actualizarla en las 5 páginas.
 - [x] `robots.txt` y `sitemap.xml` con `https://clabagency.com.ar/` (si se agrega una página, sumarla al sitemap).
 - [ ] (Opcional) Comprimir las `.jpg` más pesadas: arena (~290 KB), edificio-vidrio (~270 KB), equipo (~220 KB).
-- [ ] Dominio propio `clabagency.com.ar`: DNS en Cloudflare listo; falta que la delegación de NIC quede activa, configurar el dominio en Pages y activar "Enforce HTTPS".
+- [x] Dominio propio `clabagency.com.ar` activo desde el 18/12/2026 (DNS en Cloudflare, delegado en NIC, configurado en Pages).
 
 ## Datos de contacto en el sitio
 - Instagram: @clab.agency
